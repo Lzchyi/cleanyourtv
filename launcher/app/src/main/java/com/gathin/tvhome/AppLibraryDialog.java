@@ -88,6 +88,7 @@ final class AppLibraryDialog {
     private final Set<String> artworkLoading = new HashSet<>();
     private final Runnable dismissed;
     private boolean closed;
+    private boolean launchingActivity;
     /** Only the latest load fills the catalogue. */
     private int loads;
     private final Activity activity;
@@ -180,6 +181,11 @@ final class AppLibraryDialog {
     void show() {
         load();
     }
+
+    boolean isLaunchingActivity() { return launchingActivity; }
+
+    /** A translucent destination may return without ever stopping the host. */
+    void onHostResumed() { launchingActivity = false; }
 
     private void reveal() {
         popup.showAtLocation(activity.getWindow().getDecorView(), Gravity.CENTER, 0, 0);
@@ -496,15 +502,22 @@ final class AppLibraryDialog {
     }
 
     private void open(ResolveInfo app) {
-        close();
         Intent intent = new Intent(Intent.ACTION_MAIN).setComponent(
                 new ComponentName(app.activityInfo.packageName, app.activityInfo.name));
         // TV apps keep the leanback launch intent, so an app already running resumes instead of restarting.
         if (tvPackages.contains(app.activityInfo.packageName)) intent.addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        launchActivity(intent, label(app));
+    }
+
+    /** Keep Library as the outgoing surface until the new activity covers Home. */
+    private void launchActivity(Intent intent, String appLabel) {
+        dismissActions();
+        launchingActivity = true;
         try { activity.startActivity(intent); }
         catch (ActivityNotFoundException | SecurityException e) {
-            Toast.makeText(activity, activity.getString(R.string.cant_open, label(app)), Toast.LENGTH_SHORT).show();
+            launchingActivity = false;
+            Toast.makeText(activity, activity.getString(R.string.cant_open, appLabel), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -537,12 +550,7 @@ final class AppLibraryDialog {
         addAction(rows, hidden ? R.string.library_unhide_app : R.string.library_hide_app,
                 () -> changeHidden(app, !hidden));
         addAction(rows, R.string.library_app_info, () -> {
-            close();
-            try {
-                activity.startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)));
-            } catch (ActivityNotFoundException | SecurityException e) {
-                Toast.makeText(activity, activity.getString(R.string.cant_open, label(app)), Toast.LENGTH_SHORT).show();
-            }
+            launchActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)), label(app));
         });
         int menuWidth = dp(220);
         for (int i = 0; i < rows.getChildCount(); i++) {

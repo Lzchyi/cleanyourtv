@@ -2,6 +2,14 @@
 
 Based on CleanYourTV v2.6.0, upstream commit 0bb7f7e. Personal follow-up build 16, 24 October 2026. Credit and MIT license remain with Gathin23 and the original contributors. This is not an upstream release or a stock v2.7.0 performance comparison.
 
+## 7 November 2026 — Library app launches
+
+- Keep Library as the outgoing surface while the selected app opens; dismiss it only once the destination covers Home. This removes the intermediate Home flash.
+- Use the same handoff for App info, keep failed launches in Library and reset pending launch state when a translucent destination returns.
+- Sony owner confirmed that apps now open without flashing Home. Existing Apps-button routing, native volume repeat, dock, theme and saved settings are retained.
+- Validation: 189 JVM tests passed; release build and lint passed with 0 errors and 68 warnings. Version code remains 16 for same-version rollback to the previous APK.
+- [Implementation and backup notes](docs/library-launch-handoff.md).
+
 ## Added — Home, Library and settings
 
 - Four-app translucent dock, compact horizontal clock/greeting/date and matching Inputs, Network and Settings controls.
@@ -41,3 +49,4 @@ Current installed APK archive sizes: launcher 446,941 bytes; companion 12,896 by
 ## Upstream routing
 
 The full visual redesign belongs in this fork with a SHOWCASE listing. It is not a configuration-only theme or a module-card add-on. Firmware evidence can be contributed separately as device/troubleshooting documentation. Small upstream launcher fixes require reproduction on the current reference launcher before extraction; problems found only in this restyle are not claimed as upstream bugs.
+

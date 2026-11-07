@@ -774,6 +774,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onResume() {
         super.onResume();
+        if (appLibrary != null) appLibrary.onHostResumed();
         // A festival that started or ended while Home was in the background: rebuild with or without it.
         if (festive != festival.active(LocalDate.now())) {
             recreate();
@@ -960,15 +961,21 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         stopStats();
         if (diya != null) diya.stop();
         cancelPendingFocusScroll();
-        // Nothing of ours stays on screen over another app; an undecided prompt simply returns next time.
+        // Keep Library as the outgoing surface during an app launch; restoring Home here flashes it.
+        // Popup windows belong to this activity, so the incoming app covers them with the host window.
         if (cardPrompt != null) cardPrompt.dismiss();
-        if (appLibrary != null) appLibrary.close();
-        if (openPopup != null) openPopup.dismiss();
+        boolean libraryLaunch = appLibrary != null && appLibrary.isLaunchingActivity();
+        if (!libraryLaunch) {
+            if (appLibrary != null) appLibrary.close();
+            if (openPopup != null) openPopup.dismiss();
+        }
     }
 
     @Override
     protected void onStop() {
         super.onStop();
+        // The destination now covers Home. Release Library and prepare the ordinary return focus.
+        if (appLibrary != null) appLibrary.close();
         started = false;
         unregisterReceiver(timeReceiver);
         handler.removeCallbacks(clockCheck);
