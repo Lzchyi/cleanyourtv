@@ -237,6 +237,16 @@
                 android:clipToPadding="false"
                 android:orientation="horizontal">
 
+                <com.gathin.tvhome.SpeedMeter
+                    android:id="@+id/speedMeter"
+                    android:layout_width="108dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@string/live_speed"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:nextFocusDown="@+id/grid" />
+
                 <TextView
                     android:id="@+id/btnInputs"
                     style="@style/TopButtonIcon"

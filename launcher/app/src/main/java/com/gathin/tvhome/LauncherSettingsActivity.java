@@ -31,6 +31,7 @@ public final class LauncherSettingsActivity extends Activity {
     private final View[] contentFocus = new View[4];
     private ScrollView contentScroll;
     private TextView wallpaperChoice;
+    private Switch speedChoice;
     private Switch animationsChoice;
     private Switch advancedChoice;
     private Switch libraryShortcutChoice;
@@ -87,6 +88,13 @@ public final class LauncherSettingsActivity extends Activity {
         }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        speedChoice = findViewById(R.id.speedChoice);
+        speedChoice.setOnCheckedChangeListener((button, enabled) -> {
+            if (refreshing) return;
+            choices.edit().putBoolean(SpeedMeter.SETTING, enabled).apply();
+            changed();
+            finishSwitchMotion(speedChoice);
+        });
         animationsChoice = findViewById(R.id.animationsChoice);
         animationsChoice.setOnCheckedChangeListener((button, enabled) -> {
             if (refreshing) return;
@@ -126,7 +134,7 @@ public final class LauncherSettingsActivity extends Activity {
             if (!hasOnTvChoices()) return;
             choices.edit().remove("columns").remove(Config.ROWS_BELOW_DOCK_KEY).remove("animations")
                     .remove("advanced_effects").remove(Config.WALLPAPER_CHOICE_KEY)
-                    .remove(LIBRARY_SHORTCUT_KEY).commit();
+                    .remove(LIBRARY_SHORTCUT_KEY).remove(SpeedMeter.SETTING).commit();
             readChoices();
             changed();
         });
@@ -211,7 +219,9 @@ public final class LauncherSettingsActivity extends Activity {
         libraryShortcutChoice.setOnKeyListener((view, key, event) -> contentKey(key, event,
                 rowChoices[Math.max(0, Math.min(rowsBelowDock, 3))], null));
         bindContentFocus(wallpaperChoice, 1);
-        wallpaperChoice.setOnKeyListener((view, key, event) -> contentKey(key, event, null, null));
+        wallpaperChoice.setOnKeyListener((view, key, event) -> contentKey(key, event, null, speedChoice));
+        bindContentFocus(speedChoice, 1);
+        speedChoice.setOnKeyListener((view, key, event) -> contentKey(key, event, wallpaperChoice, null));
         bindContentFocus(animationsChoice, 2);
         bindContentFocus(advancedChoice, 2);
         animationsChoice.setOnKeyListener((view, key, event) -> contentKey(key, event, null,
@@ -391,6 +401,7 @@ public final class LauncherSettingsActivity extends Activity {
         advancedChoice.setEnabled(animations);
         advancedChoice.setAlpha(animations ? 1f : 0.45f);
         libraryShortcutChoice.setChecked(libraryShortcut);
+        speedChoice.setChecked(choices.getBoolean(SpeedMeter.SETTING, true));
         String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
         wallpaperChoice.setText(getString(R.string.wallpaper_state,
                 "none".equals(current) ? getString(R.string.wallpaper_none)
@@ -411,6 +422,7 @@ public final class LauncherSettingsActivity extends Activity {
         for (View view : columnChoices) settleFocus(view);
         for (View view : rowChoices) settleFocus(view);
         settleFocus(wallpaperChoice);
+        settleFocus(speedChoice);
         settleFocus(animationsChoice);
         settleFocus(advancedChoice);
         settleFocus(libraryShortcutChoice);
@@ -436,7 +448,7 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private boolean hasOnTvChoices() {
-        return choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
+        return choices.contains(SpeedMeter.SETTING) || choices.contains("columns") || choices.contains(Config.ROWS_BELOW_DOCK_KEY)
                 || choices.contains("animations") || choices.contains("advanced_effects")
                 || choices.contains(Config.WALLPAPER_CHOICE_KEY) || choices.contains(LIBRARY_SHORTCUT_KEY);
     }

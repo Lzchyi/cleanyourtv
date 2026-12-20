@@ -1,6 +1,14 @@
 # Changelog — Lzchyi's Premium Minimal Home fork
 
-Based on CleanYourTV v2.6.0, upstream commit 0bb7f7e. Personal follow-up build 16, 24 October 2026. Credit and MIT license remain with Gathin23 and the original contributors. This is not an upstream release or a stock v2.7.0 performance comparison.
+Based on CleanYourTV v2.6.0, upstream commit 0bb7f7e. Personal build 17, 20 December 2026. Credit and MIT license remain with Gathin23 and the original contributors. This is not an upstream release or a stock v2.7.0 performance comparison.
+
+## 20 December 2026 — Home build 17 and Traffic TV 1.0.2
+
+- Added a two-row meter beside Inputs. It stays 42 dp tall during focus and pauses when the Home header is hidden. The Appearance switch controls visibility.
+- Added [Traffic TV](companions/traffic-tv/README.md) as a separate dashboard for live device rates, per-app history and Watch comparisons. Only the dashboard requests Usage Access. Neither app requires Internet permission.
+- Verified the in-place upgrade on a Sony BRAVIA with Android 12. The existing Home selection, wallpaper, dock and Library alias remained intact. ADB navigation opened the dashboard and returned Home. Physical remote and overnight tests remain pending for this build.
+- Both public-source release builds passed with zero lint errors. The launcher passed 191 JVM tests and Traffic TV passed 3. All 301 strict repository checks passed.
+- Retained the Library handoff. The archived version 16 APKs cannot directly replace version 17 through a normal in-place install.
 
 ## 7 November 2026 — Library app launches
 

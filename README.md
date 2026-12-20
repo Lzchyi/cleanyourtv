@@ -1,4 +1,9 @@
-> **Lzchyi's personal fork — Premium Minimal Home, build 16.** Based on [Gathin23/cleanyourtv v2.6.0](https://github.com/Gathin23/cleanyourtv/releases/tag/v2.6.0); this is a separate visual redesign, not stock v2.7.0. Tested on Sony KD-55X9000H / Android 12. [Screenshots](docs/screenshots/README.md) · [Changelog](CHANGELOG.md) · [Build and upgrade guide](docs/premium-redesign.md) · [Sony Apps companion](companions/sony-apps-layout/README.md). Upstream documentation follows below.
+> **Premium Minimal Home · CleanYourTV 2.6.0 build 17**
+> This personal fork of [CleanYourTV v2.6.0](https://github.com/Gathin23/cleanyourtv/releases/tag/v2.6.0) adds live download and upload rates beside Inputs. Press **Left** from Inputs, then **OK** to open [Traffic TV 1.0.2](companions/traffic-tv/README.md). The dashboard builds and installs separately. The meter works on its own.
+>
+> [Build and upgrade guide](docs/premium-redesign.md) · [Changelog](CHANGELOG.md) · [Earlier Home screenshots](docs/screenshots/README.md) · [Sony Apps companion](companions/sony-apps-layout/README.md)
+>
+> Tested on Sony KD-55X9000H with Android 12. The original upstream introduction follows.
 
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>

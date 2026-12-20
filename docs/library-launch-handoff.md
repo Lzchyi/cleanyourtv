@@ -10,6 +10,8 @@ Tested on Sony KD-55X9000H, Android 12 / API 31, PA firmware STT2.230505.001.S13
 
 ## Backup and restore
 
+> These instructions cover the two November builds only. For build 17, see the [current upgrade guide](premium-redesign.md#build-and-upgrade).
+
 The [dated backup branch](https://github.com/Lzchyi/cleanyourtv/tree/backup/sony-launcher-2026-11-07) holds the current signed APK, the preceding known-working APK, the exact installed Apps-layout companion, public source and checksums in one archive. Both launcher APKs use version code 16 deliberately, allowing an in-place rollback with install -r rather than a downgrade or data wipe.
 
 The archive includes the installed Sony resource defaults for reproducible builds. Keep the existing signing key when rebuilding an in-place upgrade. Signing/ADB private keys and raw device records are excluded from public GitHub and remain private on the owner's Mac.

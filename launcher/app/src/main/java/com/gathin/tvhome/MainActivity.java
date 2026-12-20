@@ -169,6 +169,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private View homeHeader;
     private boolean headerShown = true;
     private View btnInputs;
+    private SpeedMeter speedMeter;
     /** config show_inputs_pill: false keeps the Inputs pill hidden even when the TV has inputs. */
     private boolean showInputsPill = true;
     private TextView btnWifi;
@@ -558,6 +559,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             spring.setMinimumVisibleChange(reducedMotion ? 1.5f : 1f);
         }
 
+        speedMeter = findViewById(R.id.speedMeter);
+        if (!getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getBoolean(SpeedMeter.SETTING, true))
+            speedMeter.setVisibility(View.GONE);
+        speedMeter.setOnClickListener(v -> open(new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                .setClassName("com.lzchyi.traffic.tv", "com.lzchyi.traffic.tv.MainActivity")));
         btnInputs = findViewById(R.id.btnInputs);
         View btnSettings = findViewById(R.id.btnSettings);
         btnInputs.setOnClickListener(v -> showInputs());
@@ -592,24 +599,26 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 if (adapter.appCount() > 0) focusTile(Math.min(lastFocused, Math.min(adapter.appCount(), dockRow ? DOCK_SIZE : COLUMNS) - 1));
                 return true;
             }
-            int firstButton = btnInputs.getVisibility() == View.VISIBLE ? R.id.btnInputs : firstTopButton().getId();
+            int firstButton = speedMeter.getVisibility() == View.VISIBLE ? R.id.speedMeter
+                    : btnInputs.getVisibility() == View.VISIBLE ? R.id.btnInputs : firstTopButton().getId();
             int leftButton = rtlMenuBar ? R.id.btnSettings : firstButton;
             int rightButton = rtlMenuBar ? firstButton : R.id.btnSettings;
             if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) return v.getId() == leftButton;
             return keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && v.getId() == rightButton;
         };
+        speedMeter.setOnKeyListener(pillKeys);
         btnInputs.setOnKeyListener(pillKeys);
         btnWifi.setOnKeyListener(pillKeys);
         btnSettings.setOnKeyListener(pillKeys);
         btnReorder.setOnKeyListener(pillKeys);
-        for (View button : new View[]{btnInputs, btnWifi, btnSettings}) {
+        for (View button : new View[]{speedMeter, btnInputs, btnWifi, btnSettings}) {
             button.setOnFocusChangeListener((view, focused) -> {
                 if (focused) {
                     setHeaderVisible(true);
                     wallpaperPlayer.setNavigationDepth(0, animations && !reducedMotion);
                 }
                 view.animate().cancel();
-                float scale = focused && animations ? 1.05f : 1f;
+                float scale = focused && animations && view != speedMeter ? 1.05f : 1f;
                 if (animations && !reducedMotion) view.animate().scaleX(scale).scaleY(scale).setDuration(160).start();
                 else { view.setScaleX(scale); view.setScaleY(scale); }
             });
@@ -622,7 +631,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (!onTile) hideGlass();
             if (newF != null && !onTile) {
                 int id = newF.getId();
-                if (id == R.id.btnInputs || id == R.id.btnWifi || id == R.id.btnSettings) {
+                if (id == R.id.speedMeter || id == R.id.btnInputs || id == R.id.btnWifi || id == R.id.btnSettings) {
                     setHeaderVisible(true);
                     wallpaperPlayer.setNavigationDepth(0, animations && !reducedMotion);
                 }
@@ -809,6 +818,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             updateInputsButton();
             pillsShown = true;
         }
+        speedMeter.setResumed(true);
         if (showStats) startStats();
         sky.update();
         wallpaperPlayer.start();
@@ -950,6 +960,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onPause() {
         super.onPause();
+        speedMeter.setResumed(false);
         root.removeCallbacks(showIdleClock);
         endReorder();   // Home or another app while reordering keeps the order so far
         wallpaperPlayer.stop();
@@ -1354,7 +1365,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         libraryReturnSlot = lastFocused;
         View focused = getCurrentFocus();
         int focusedId = focused == null ? View.NO_ID : focused.getId();
-        libraryReturnTopId = focusedId == R.id.btnInputs || focusedId == R.id.btnWifi
+        libraryReturnTopId = focusedId == R.id.speedMeter || focusedId == R.id.btnInputs || focusedId == R.id.btnWifi
                 || focusedId == R.id.btnSettings ? focusedId : View.NO_ID;
         libraryReturnShortcut = adapter.isLibraryAt(focusedTilePosition());
         endReorder();

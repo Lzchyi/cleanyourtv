@@ -1,0 +1,8 @@
+<resources>
+    <style name="Traffic" parent="android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#090F19</item>
+        <item name="android:fontFamily">@font/outfit_regular</item>
+        <item name="android:colorAccent">#66E6D5</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

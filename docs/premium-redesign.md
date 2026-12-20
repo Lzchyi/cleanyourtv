@@ -1,12 +1,14 @@
 # Premium v2.6.0
 
-This personal fork is based on upstream's `v2.6.0` tag (`0bb7f7e`), with application version **2.6.0 / code 16**. It keeps the native Java views, RecyclerView, existing input/vendor handling and fast-return lifecycle. It adds no runtime dependency, Internet permission or new background service. Android 8/API 26 and later remain supported; hardware validation for this redesign is on one Sony KD-55X9000H running Android 12.
+This personal fork is based on upstream's `v2.6.0` tag (`0bb7f7e`), with application version **2.6.0 / code 17**. It keeps the native Java views, RecyclerView, existing input/vendor handling and fast-return lifecycle. It adds no runtime dependency, Internet permission or new background service. Android 8/API 26 and later remain supported; hardware validation for this redesign is on one Sony KD-55X9000H running Android 12.
 
 ## Home and navigation
 
 The clock sits beside a compact greeting/date block. Inputs, Network and Settings are matching icon controls with accessible names; an active VPN keeps a compact green badge. The dock has at most four apps, independently of ordinary grid columns. Existing dock overflow stays among the regular Home apps. A translucent gradient and thin edge simulate glass without live blur.
 
-Focus uses a restrained 1.05× scale. Header focus keeps the wallpaper sharp; dock and lower-row focus soften and dim it progressively. One worker generates a cache of at most 320×320 pixels per wallpaper; decoding that preview is capped at 204,800 pixels. Focus changes animate opacity rather than recompute blur. Allocation/decode failure falls back to dimming. Disabled animations settle immediately; reduced motion shortens or removes effects. Original wallpaper files remain local and unchanged.
+The two rows beside Inputs show device-wide download and upload speeds. Home samples the counters once a second while the header is visible. From Inputs, press **Left** and **OK** to open the separately installed [Traffic TV](../companions/traffic-tv/README.md). Press **Back** to return Home. Traffic TV handles all per-app queries. The meter needs no new launcher permission and works without the companion.
+
+The meter stays 42 dp tall while focused. Other header controls use a restrained 1.05× scale. Header focus keeps the wallpaper sharp; dock and lower-row focus soften and dim it progressively. One worker generates a cache of at most 320×320 pixels per wallpaper; decoding that preview is capped at 204,800 pixels. Focus changes animate opacity rather than recompute blur. Allocation/decode failure falls back to dimming. Disabled animations settle immediately; reduced motion shortens or removes effects. Original wallpaper files remain local and unchanged.
 
 The optional **App Library tile** defaults to the first pinned position below the dock and participates in saved app reordering. Its grouped-grid artwork contains no embedded text. It appears at the same size as other Home apps, with only a small next-row preview when visible rows is zero. Select it to open the full-screen, alphabetical Library: six landscape banner columns at Sony 1080p, adapting to narrower screens. Original app banners and icons remain unchanged. Down only moves focus; it never opens the Library. OK opens an app. Hold OK, or press Menu, for relevant Open, Add/Remove Home, Hide/Unhide and App info actions. The Hidden apps view makes recovery available. Back restores the prior Home app and scroll position. On empty Home, use the enabled Library tile or a supported Apps button. Layout settings control the Library tile; it is hidden by default.
 
@@ -19,7 +21,7 @@ The separately installed [Sony Apps layout companion](../companions/sony-apps-la
 Hold OK on the Settings icon, then select Launcher settings:
 
 - **Layout:** ordinary columns 4–7, visible rows 0–3, optional Library tile.
-- **Appearance:** existing local wallpaper picker.
+- **Appearance** includes the local wallpaper picker and **Live network speed**, enabled by default.
 - **Motion:** animations and opt-in advanced effects, with the existing warning.
 - **System:** theme defaults, Android's default-Home picker and TV settings.
 
@@ -44,6 +46,8 @@ Install an APK only after comparing its certificate to the installed app. Use an
 
 Performance measurements, actual device checks and remaining limitations are recorded in the release report. A release is ready only when required host/CI checks pass and any unresolved device or performance limits are explicitly stated.
 
+The November build 16 backups have a lower version code. To recover the old layout without downgrading or clearing app data, disable **Live network speed** in Appearance. For a code rollback, rebuild the known-good source with the installed signing key and a compatible version code.
+
 ## Screenshots and changes
 
-[Real-TV gallery](screenshots/README.md) · [Categorized changelog](../CHANGELOG.md). Screenshots were captured on the actual Sony during redesign validation; build 16 changes the input entry route without another visual redesign. No fresh runtime-performance claim is made.
+[Real-TV gallery](screenshots/README.md) · [Categorized changelog](../CHANGELOG.md). The gallery predates the build 17 speed meter. No fresh runtime-performance claim is made.
