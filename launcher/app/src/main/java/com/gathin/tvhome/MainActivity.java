@@ -2780,6 +2780,49 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
     // ---- launcher settings and module cards -------------------------------------------------------
 
+    /** Home and Library share the same package-level choice. No change to hidden apps or saved order. */
+    @Override
+    public void onAppActions(View anchor, String pkg) {
+        if (reordering || openPopup != null || !anchor.isAttachedToWindow()) return;
+        View panel = getLayoutInflater().inflate(R.layout.popup_inputs, root, false);
+        LinearLayout rows = panel.findViewById(R.id.rows);
+        PopupWindow popup = glassPopup(panel, (int) (220 * density));
+        addSettingsMenuRow(rows, popup, R.string.library_remove_shortcut, () -> {
+            if (!LibraryApps.save(this, pkg, false)) {
+                Toast.makeText(this, R.string.library_save_failed, Toast.LENGTH_LONG).show();
+                return;
+            }
+            // Reuse the vacated slot, including removal of the last tile on a scrolled row.
+            reloadApps(true, true, false);
+        });
+        addSettingsMenuRow(rows, popup, R.string.library_app_info,
+                () -> open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg))));
+        int width = (int) (220 * density);
+        for (int i = 0; i < rows.getChildCount(); i++) {
+            TextView title = rows.getChildAt(i).findViewById(R.id.title);
+            width = Math.max(width, (int) Math.ceil(title.getPaint().measureText(title.getText().toString()) + 60 * density));
+        }
+        // A wrap-content dropdown can be clipped to the space left below a scrolled tile.
+        View window = getWindow().getDecorView();
+        int margin = Math.round(12 * density);
+        width = Math.min(width, window.getWidth() - 2 * margin);
+        panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.UNSPECIFIED);
+        int height = panel.getMeasuredHeight();
+        popup.setWidth(width);
+        popup.setHeight(height);
+        Rect tile = new Rect();
+        anchor.getGlobalVisibleRect(tile);
+        int x = Math.max(margin, Math.min(tile.centerX() - width / 2, window.getWidth() - margin - width));
+        int y = HomeGeometry.appMenuTop(window.getHeight(), tile.top, tile.bottom, height, margin,
+                Math.round(24 * density));
+        boolean motion = animations && !reducedMotion && android.animation.ValueAnimator.areAnimatorsEnabled();
+        if (motion) panel.setAlpha(0f);
+        popup.showAtLocation(window, Gravity.TOP | Gravity.LEFT, x, y);
+        if (motion) panel.animate().alpha(1f).setDuration(180).start();
+        rows.getChildAt(0).requestFocus();
+    }
+
     /** Keep a normal Settings click for the TV; the launcher's choices live behind hold OK. */
     private void showSettingsMenu() {
         View anchor = findViewById(R.id.btnSettings);
@@ -2819,7 +2862,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             }
             boolean activate = pressed[0];
             pressed[0] = false;
-            if (activate) {
+            if (activate && event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
                 popup.dismiss();
                 action.run();
             }

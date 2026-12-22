@@ -20,6 +20,14 @@ final class HomeGeometry {
         return Math.max(minimumTop, viewportHeight - dockHeight - Math.max(0, visibleRows) * regularHeight);
     }
 
+    /** Prefer the space below a tile and its caption, then flip above the last row. */
+    static int appMenuTop(int screenHeight, int tileTop, int tileBottom, int menuHeight, int margin, int caption) {
+        int below = tileBottom + caption + margin;
+        int limit = screenHeight - margin - menuHeight;
+        if (below <= limit) return below;
+        return Math.max(margin, Math.min(tileTop - margin - menuHeight, limit));
+    }
+
     /** Keep a shortcut outside a partial dock, without inventing focusable application slots. */
     static int shortcutPadding(int appSlots, boolean dock) {
         return dock && appSlots > 0 && appSlots < DOCK_CAPACITY ? DOCK_CAPACITY - appSlots : 0;

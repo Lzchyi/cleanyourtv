@@ -15,8 +15,9 @@ import java.util.Set;
 
 /** Temporary shell client: normal input-service APIs, never direct system-file edits. */
 public final class LayoutCtl {
-    static final String PREFIX="com.lzchyi.tvkeys/com.lzchyi.tvkeys.Layouts/";
-    static final String FORWARD=PREFIX+"apps_global", REVERSE=PREFIX+"apps_original";
+    static final String COMPANION="com.lzchyi.tvkeys/com.lzchyi.tvkeys.Layouts/";
+    static final String BUILTIN="com.gathin.tvhome/com.gathin.tvhome.SonyLayouts/";
+    static String prefix=COMPANION;
     static Object manager, identifier;
     static Class<?> api, idClass;
     static InputDevice remote;
@@ -72,7 +73,7 @@ public final class LayoutCtl {
     }
     static void restore(JSONObject before) throws Exception {
         // Overlays combine into the live map. Explicitly put Apps back before removing selections.
-        set(REVERSE);
+        set(prefix+"apps_original");
         String previous=before.isNull("current")?null:before.getString("current");
         JSONArray original=before.getJSONArray("enabled");
         Set<String> keep=new HashSet<>();
@@ -87,6 +88,10 @@ public final class LayoutCtl {
     }
     public static void main(String[] args) throws Exception {
         if(args.length==0)throw new IllegalArgumentException("Command required");
+        if("--builtin".equals(args[0])) {
+            prefix=BUILTIN;
+            args=Arrays.copyOfRange(args,1,args.length);
+        }
         if("selftest".equals(args[0])) {
             File state=new File(args[1]);
             write(state,new JSONObject().put("pid",Process.myPid()).put("phase","waiting"));
@@ -100,13 +105,14 @@ public final class LayoutCtl {
             Object[] layouts=(Object[])api.getMethod("getKeyboardLayouts").invoke(manager);
             for(Object layout:layouts) {
                 String descriptor=(String)layout.getClass().getMethod("getDescriptor").invoke(layout);
-                if(descriptor.startsWith(PREFIX))System.out.println(descriptor);
+                if(descriptor.startsWith(prefix))System.out.println(descriptor);
             }
             return;
         }
         if("restore".equals(args[0])) {restore(read(new File(args[1])).getJSONObject("before"));System.out.println("RESTORED "+inspect());return;}
         if(!"trial".equals(args[0]))throw new IllegalArgumentException("Unknown command");
         String target=args[1];
+        String FORWARD=prefix+"apps_global", REVERSE=prefix+"apps_original";
         if(!target.equals(FORWARD)&&!target.equals(REVERSE))throw new IllegalArgumentException("Not a trial layout");
         int seconds=Integer.parseInt(args[3]);
         if(seconds<5||seconds>180)throw new IllegalArgumentException("Trial must be 5..180 seconds");
@@ -114,7 +120,7 @@ public final class LayoutCtl {
         if(state.exists()||commit.exists()||cancel.exists())throw new IllegalStateException("Trial state already exists");
         JSONObject before=inspect();
         JSONArray layouts=before.getJSONArray("enabled");
-        for(int i=0;i<layouts.length();i++)if(layouts.getString(i).startsWith(PREFIX))
+        for(int i=0;i<layouts.length();i++)if(layouts.getString(i).startsWith(COMPANION) || layouts.getString(i).startsWith(BUILTIN))
             throw new IllegalStateException("Trial layout already selected; restore first");
         JSONObject status=new JSONObject().put("pid",Process.myPid()).put("before",before)
             .put("target",target).put("seconds",seconds).put("phase","arming");

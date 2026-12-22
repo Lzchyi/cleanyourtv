@@ -1,0 +1,3 @@
+type OVERLAY
+map key 580 CALCULATOR
+map key usage 0x000c0544 CALCULATOR

@@ -1,6 +1,15 @@
 # Changelog — Lzchyi's Premium Minimal Home fork
 
-Based on CleanYourTV v2.6.0, upstream commit 0bb7f7e. Personal build 17, 20 December 2026. Credit and MIT license remain with Gathin23 and the original contributors. This is not an upstream release or a stock v2.7.0 performance comparison.
+Based on CleanYourTV v2.6.0, upstream commit 0bb7f7e. Personal build 19, 22 December 2026. Credit and MIT license remain with Gathin23 and the original contributors. This is not an upstream release or a stock v2.7.0 performance comparison.
+
+## 22 December 2026 — Home build 19
+
+- Measure the two Home actions before showing the menu. Open above bottom-row tiles when there is insufficient space below, keeping **App info** fully visible.
+
+## 22 December 2026 — Home build 18
+
+- Hold OK or press Menu on a Home app to choose **Remove from Home** or **App info**. Back cancels. The app stays installed and available in App Library. Add it back from the Library to reuse its saved order.
+- Bundled the Sony Apps layout and its reverse mapping with Home. A missing separate provider left the BRAVIA with no selected layout even though the Library shortcut was enabled. The [opt-in setup](companions/sony-apps-layout/README.md) now supports the bundled provider. No new requested permissions, background service or volume interception.
 
 ## 20 December 2026 — Home build 17 and Traffic TV 1.0.2
 

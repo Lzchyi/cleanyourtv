@@ -4,6 +4,17 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class HomeGeometryTest {
+    @Test public void appActionsFitAboveBottomRowAndBelowUpperRows() {
+        // The last row has space for the first action only. Both rows must remain visible.
+        int y = HomeGeometry.appMenuTop(1080, 718, 932, 206, 26, 51);
+        assertTrue(y >= 26 && y + 206 <= 718 - 26);
+        assertEquals(320 + 51 + 26, HomeGeometry.appMenuTop(1080, 100, 320, 206, 26, 51));
+        for (int top = 0; top <= 1080 - 214; top++) {
+            int menu = HomeGeometry.appMenuTop(1080, top, top + 214, 206, 26, 51);
+            assertTrue(menu >= 26 && menu + 206 <= 1080 - 26);
+        }
+    }
+
     @Test public void fourPlaceDockAndRegularRowsFillTheSameWidth() {
         for (int columns = 4; columns <= 7; columns++) {
             HomeGeometry home = new HomeGeometry(columns, true);

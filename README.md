@@ -1,7 +1,12 @@
-> **Premium Minimal Home · CleanYourTV 2.6.0 build 17**
+> **Premium Minimal Home · CleanYourTV 2.6.0 build 19**
+>
+> [Download signed build 19](https://github.com/Lzchyi/cleanyourtv/releases/tag/v2.6.0-build19) · [Traffic TV 1.0.2 download](https://github.com/Lzchyi/cleanyourtv/releases/tag/v2.6.0-build17)
+>
+> Hold **OK** on a Home app and choose **Remove from Home** to keep it in App Library. Hold **OK** there to add it back. The optional Sony Apps button layout is bundled with Home and requires one-time setup.
+>
 > This personal fork of [CleanYourTV v2.6.0](https://github.com/Gathin23/cleanyourtv/releases/tag/v2.6.0) adds live download and upload rates beside Inputs. Press **Left** from Inputs, then **OK** to open [Traffic TV 1.0.2](companions/traffic-tv/README.md). The dashboard builds and installs separately. The meter works on its own.
 >
-> [Build and upgrade guide](docs/premium-redesign.md) · [Changelog](CHANGELOG.md) · [Earlier Home screenshots](docs/screenshots/README.md) · [Sony Apps companion](companions/sony-apps-layout/README.md)
+> [Build and upgrade guide](docs/premium-redesign.md) · [Changelog](CHANGELOG.md) · [Earlier Home screenshots](docs/screenshots/README.md) · [Sony Apps setup](companions/sony-apps-layout/README.md)
 >
 > Tested on Sony KD-55X9000H with Android 12. The original upstream introduction follows.
 

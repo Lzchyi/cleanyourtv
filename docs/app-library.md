@@ -1,5 +1,10 @@
 # App Library
 
+To keep an app only in the Library, highlight it on Home, hold **OK** or press
+**Menu**, and select **Remove from Home**. **Back** cancels the menu. The app
+stays installed with its data intact. In the Library, hold **OK** on it and
+choose **Add to Home** to restore it. The Home menu also offers **App info**.
+
 Enable **Show App Library shortcut** in Launcher settings for an app-sized
 Library tile directly below the dock, in the first regular Home row. Select the
 tile and press OK to open the library. The optional tile is off by default;

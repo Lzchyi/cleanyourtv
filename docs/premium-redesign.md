@@ -1,6 +1,6 @@
 # Premium v2.6.0
 
-This personal fork is based on upstream's `v2.6.0` tag (`0bb7f7e`), with application version **2.6.0 / code 17**. It keeps the native Java views, RecyclerView, existing input/vendor handling and fast-return lifecycle. It adds no runtime dependency, Internet permission or new background service. Android 8/API 26 and later remain supported; hardware validation for this redesign is on one Sony KD-55X9000H running Android 12.
+This personal fork is based on upstream's `v2.6.0` tag (`0bb7f7e`), with application version **2.6.0 / code 19**. It keeps the native Java views, RecyclerView, existing input/vendor handling and fast-return lifecycle. It adds no runtime dependency, Internet permission or new background service. Android 8/API 26 and later remain supported; hardware validation for this redesign is on one Sony KD-55X9000H running Android 12.
 
 ## Home and navigation
 
@@ -10,11 +10,13 @@ The two rows beside Inputs show device-wide download and upload speeds. Home sam
 
 The meter stays 42 dp tall while focused. Other header controls use a restrained 1.05× scale. Header focus keeps the wallpaper sharp; dock and lower-row focus soften and dim it progressively. One worker generates a cache of at most 320×320 pixels per wallpaper; decoding that preview is capped at 204,800 pixels. Focus changes animate opacity rather than recompute blur. Allocation/decode failure falls back to dimming. Disabled animations settle immediately; reduced motion shortens or removes effects. Original wallpaper files remain local and unchanged.
 
+Hold **OK** or press **Menu** on a Home app to access **Remove from Home** and **App info**. Use **Add to Home** in the Library to reverse removal.
+
 The optional **App Library tile** defaults to the first pinned position below the dock and participates in saved app reordering. Its grouped-grid artwork contains no embedded text. It appears at the same size as other Home apps, with only a small next-row preview when visible rows is zero. Select it to open the full-screen, alphabetical Library: six landscape banner columns at Sony 1080p, adapting to narrower screens. Original app banners and icons remain unchanged. Down only moves focus; it never opens the Library. OK opens an app. Hold OK, or press Menu, for relevant Open, Add/Remove Home, Hide/Unhide and App info actions. The Hidden apps view makes recovery available. Back restores the prior Home app and scroll position. On empty Home, use the enabled Library tile or a supported Apps button. Layout settings control the Library tile; it is hidden by default.
 
 The launcher accepts Android's standard All Apps request, but the legacy accessibility Apps-key helper remains **disabled on this Sony** because its platform key-filter path breaks native held-volume repeat. Kernel capture records Volume press/release while the helper receives neither; a software timer cannot repair those missing callbacks.
 
-The separately installed [Sony Apps layout companion](../companions/sony-apps-layout/README.md) maps only the observed Apps scan/usage to an application-launch category. A default-off launcher alias opens Library directly, hides Home chrome immediately and suppresses the entry animation. The owner confirmed Apps from Home and another app, Back, held Volume and disappearance of the intermediate Home flash. The saved layout needs no resident watcher or accessibility filter. Restart/sleep/Bluetooth reconnect persistence remains untested; a keyboard's Calculator key shares the Library route while enabled. The on-screen tile works independently.
+The bundled, opt-in [Sony Apps layout](../companions/sony-apps-layout/README.md) maps only the observed Apps scan/usage to an application-launch category. A default-off launcher alias opens Library directly, hides Home chrome immediately and suppresses the entry animation. On the BRAVIA, the owner confirmed physical Apps, Back, held Volume and Home removal with the bundled layout in build 18. The mapping persisted through the in-place build 19 upgrade. ADB checks on build 19 verified the Library route and Back, and TV screenshots showed both bottom-row menu actions fully visible. The saved layout needs no resident watcher or accessibility filter. Restart/sleep/Bluetooth reconnect persistence remains untested; a keyboard's Calculator key shares the Library route while enabled. The on-screen tile works independently.
 
 ## Settings and preferences
 
@@ -44,7 +46,15 @@ For a TV whose compiled defaults differ from this source, put only those resourc
 
 Install an APK only after comparing its certificate to the installed app. Use an in-place `install -r`, without uninstalling or clearing app data, then verify Home ownership, settings, wallpaper and dock order. Keep a same-signer recovery artifact and the original Home component available during testing. Turn debugging off after the upgrade checks.
 
-Performance measurements, actual device checks and remaining limitations are recorded in the release report. A release is ready only when required host/CI checks pass and any unresolved device or performance limits are explicitly stated.
+### Installing build 19
+
+Download the signed APK and `SHA256SUMS` from the [build 19 release](https://github.com/Lzchyi/cleanyourtv/releases/tag/v2.6.0-build19). In the download folder, run the following with only the intended TV connected and the signing identity checked.
+
+```sh
+shasum -a 256 -c SHA256SUMS && adb install -r CleanYourTV-2.6.0-build19.apk
+```
+
+If Android reports a signing mismatch, stop and check the installed build before proceeding. Uninstalling can erase launcher settings. The [Sony remote setup](../companions/sony-apps-layout/README.md) is optional on a new TV. The existing [Traffic TV release](https://github.com/Lzchyi/cleanyourtv/releases/tag/v2.6.0-build17) still works with this launcher.
 
 The November build 16 backups have a lower version code. To recover the old layout without downgrading or clearing app data, disable **Live network speed** in Appearance. For a code rollback, rebuild the known-good source with the installed signing key and a compatible version code.
 
